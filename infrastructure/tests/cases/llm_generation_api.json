@@ -1,5 +1,5 @@
 {
-    "task" : "generation",
+    "task" : "personalization",
     "params": {
         "interest" : "Space",
         "is_pdf": false,
