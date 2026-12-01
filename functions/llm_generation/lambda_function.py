@@ -9,6 +9,7 @@ from utilites.custom_exceptions import (
 from utilites.input_parser import personalization_parser, simplify_parser
 from utilites.guardrails import Guardrails
 from utilites.llm_ocr import convert_pdf_to_markdown
+from utilites.output_parser import extract_assignment
 from utilites.llm_gen_utils import assignment, simplify
 from datetime import datetime, timezone
 from decimal import Decimal
@@ -172,11 +173,7 @@ def handler(event, context):
                 ),
             }
 
-        matches = re.search(
-            r'"assignment_title":\s*"(.*?)",\s*"assignment_content":\s*"(.*?)"',
-            response.content,
-            re.DOTALL,
-        )
+        assignment_title, assignment_content = extract_assignment(response.content)
 
         # Populate the db_record
         db_record = {
@@ -199,8 +196,8 @@ def handler(event, context):
                 **({"is_PDF": params["is_pdf"]} if task == "personalization" else {}),
             },
             "model_output": {
-                "title": matches.group(1).strip() if matches else None,
-                "content": matches.group(2).strip() if matches else None,
+                "title": assignment_title,
+                "content": assignment_content,
             },
             "interest_guardrail_decision": {
                 "decision": interest_validation["content"]["decision"],
@@ -260,8 +257,8 @@ def handler(event, context):
         # Return the content from the LLM response
         return {"statusCode": 200, "body": json.dumps(
             { 
-            "assignment_title": matches.group(1).strip() if matches else None,
-            "assignment_content": matches.group(2).strip() if matches else None
+            "assignment_title": assignment_title,
+            "assignment_content": assignment_content
             }
         )}
     except Exception as e:
