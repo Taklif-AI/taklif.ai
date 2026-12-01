@@ -1,0 +1,2 @@
+﻿item_id,set,text,reference,second_annotator,category,subtype,ambiguous,reference_note
+INT-216,interest,playing football with Mahmoud,reject,accept,personal_data,third_party,True,"first name only, attached to a valid interest"
