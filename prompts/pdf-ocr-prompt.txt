@@ -1,0 +1,1 @@
+Convert the content of the provided PDF page into Markdown format. Return only the Markdown output, without any explanatory text or omissions. Ensure all content from the page is included and maintain the source format without modifications.
